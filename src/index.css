@@ -1,68 +1,250 @@
+@import '@fontsource-variable/inter/wght.css';
+
+/*
+ * Design tokens after the Apple design analysis: one action blue, white /
+ * parchment / near-black canvases that alternate as full-bleed tiles, SF Pro
+ * with tight display tracking. Amber lives only inside the 3D city.
+ */
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+  --primary: #0066cc;
+  --primary-focus: #0071e3;
+  --primary-on-dark: #2997ff;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  --ink: #1d1d1f;
+  --ink-muted-80: #333333;
+  --ink-muted-48: #7a7a7a;
+  --body-on-dark: #ffffff;
+  --body-muted: #cccccc;
+  --hairline: #e0e0e0;
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --parchment: #f5f5f7;
+  --black: #000000;
+  /* Pro product pages: secondary text and raised surfaces on black. */
+  --gray: #86868b;
+  --surface: #1d1d1f;
+  --surface-raised: #2a2a2d;
+  --hairline-dark: rgb(255 255 255 / 0.16);
+
+  /* SF Pro on Apple platforms; Inter, tightened, everywhere else. */
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter Variable', system-ui, sans-serif;
+  --font-text: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', system-ui, sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 11px;
+  --radius-lg: 18px;
+  --radius-pill: 9999px;
+
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 17px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-xxl: 48px;
+  --space-section: 80px;
+
+  --content: 980px;
+  --content-wide: 1440px;
+  --gutter: 22px;
+
+  --product-shadow: rgb(0 0 0 / 0.22) 3px 5px 30px 0;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
-a:hover {
-  color: #535bf2;
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }
 
 body {
   margin: 0;
+  background: var(--black);
+  color: var(--body-on-dark);
+  font-family: var(--font-text);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.47;
+  letter-spacing: -0.374px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary-focus);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 8px 15px;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--body-on-dark);
+  font-size: 14px;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* ------------------------------------------------------------ type scale */
+
+/* Pro-page scale, as measured on apple.com: 80 / 48 / 28 / 21. */
+.headline-xl {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 6.6vw, 80px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.headline-section {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.2vw, 48px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.003em;
+}
+
+.headline-card {
+  font-family: var(--font-display);
+  font-size: clamp(21px, 2.4vw, 28px);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: 0.007em;
+}
+
+.lead-gray {
+  font-size: clamp(17px, 1.6vw, 21px);
+  line-height: 1.38;
+  letter-spacing: 0.011em;
+  color: var(--gray);
+}
+
+.fine-print {
+  font-size: 12px;
+  line-height: 1.33;
+  letter-spacing: -0.12px;
+}
+
+/* ------------------------------------------------------------ buttons */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: var(--radius-pill);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.24;
+  letter-spacing: -0.374px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.2s var(--ease-out);
+}
+
+.pill:active {
+  transform: scale(0.95);
+}
+
+.pill--primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.pill--ghost {
+  color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.on-dark .pill--ghost {
+  color: var(--primary-on-dark);
+  box-shadow: inset 0 0 0 1px var(--primary-on-dark);
+}
+
+.pill-row {
   display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+  flex-wrap: wrap;
+  gap: var(--space-md);
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+.section__inner--center .pill-row {
+  justify-content: center;
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+.text-link {
+  color: var(--primary);
+  text-decoration: none;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
+.text-link:hover {
+  text-decoration: underline;
+}
+
+.on-dark .text-link {
+  color: var(--primary-on-dark);
+}
+
+/* ------------------------------------------------------------ reveal */
+
+/* Staggered entrance; --i sets each element's place in the cascade. */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.9s cubic-bezier(0.33, 1, 0.68, 1),
+    transform 0.9s cubic-bezier(0.33, 1, 0.68, 1);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+
+.reveal-ready [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

@@ -1,0 +1,226 @@
+.highlights {
+  --rail-pad: max(var(--gutter), calc((100vw - 1240px) / 2));
+  padding-block: 120px 80px;
+  background: var(--black);
+}
+
+.highlights__title {
+  padding-inline: var(--rail-pad);
+  margin-bottom: var(--space-xxl);
+}
+
+/* The row of cards: native horizontal scroll that snaps card to card. */
+.highlights__track {
+  position: relative;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--rail-pad);
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.highlights__track::-webkit-scrollbar {
+  display: none;
+}
+
+.highlights__rail {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  padding-inline: var(--rail-pad);
+}
+
+.card {
+  display: grid;
+  grid-template-columns: minmax(280px, 5fr) 7fr;
+  align-items: center;
+  gap: var(--space-xl);
+  width: min(1240px, calc(100vw - 2 * var(--gutter)));
+  min-height: min(620px, 72vh);
+  padding: 56px 0 56px 56px;
+  border-radius: 28px;
+  background: var(--surface);
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+
+.card__pitch {
+  color: var(--gray);
+}
+
+.card__detail {
+  max-width: 420px;
+  margin-top: var(--space-lg);
+  color: var(--body-muted);
+}
+
+.card__stack {
+  margin-top: var(--space-sm);
+  color: var(--gray);
+  font-size: 14px;
+  letter-spacing: -0.224px;
+}
+
+.card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+.card__links .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card__visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+/* Screenshots bleed off the card's right edge, as product shots do. */
+.card__visual--screenshot {
+  justify-content: flex-start;
+}
+
+.card__visual--screenshot img {
+  width: 118%;
+  max-width: none;
+  height: auto;
+  border-radius: 12px;
+}
+
+.card__visual--icon img {
+  width: min(256px, 60%);
+  height: auto;
+  filter: drop-shadow(var(--product-shadow));
+}
+
+.card__keys {
+  display: flex;
+  gap: var(--space-md);
+  padding-right: 56px;
+}
+
+.card__keys kbd {
+  display: grid;
+  place-items: center;
+  width: clamp(72px, 10vw, 116px);
+  aspect-ratio: 1;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(to bottom, #3a3a3c, #2c2c2e);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    var(--product-shadow);
+  color: var(--body-on-dark);
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4.4vw, 50px);
+}
+
+/* Controls: progress dots in a capsule, play/pause beside it. */
+.highlights__controls {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-md);
+  margin-top: var(--space-xxl);
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  padding-inline: 24px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+}
+
+.dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.42);
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    width 0.4s var(--ease-out),
+    background-color 0.3s var(--ease-out);
+}
+
+.dot[data-current='true'] {
+  width: 48px;
+  background: rgb(255 255 255 / 0.32);
+}
+
+.dot__fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--body-on-dark);
+  transform-origin: left;
+  animation-name: dot-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes dot-progress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.play {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-raised);
+  color: var(--body-on-dark);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-out);
+}
+
+.play:active {
+  transform: scale(0.95);
+}
+
+/* Reduced motion: no autoplay at all, so no progress and no play control. */
+@media (prefers-reduced-motion: reduce) {
+  .dot__fill {
+    display: none;
+  }
+
+  .play {
+    display: none;
+  }
+}
+
+@media (max-width: 834px) {
+  .card {
+    grid-template-columns: 1fr;
+    align-content: start;
+    min-height: auto;
+    padding: 32px 0 0 28px;
+  }
+
+  .card__copy {
+    padding-right: 28px;
+  }
+
+  .card__visual {
+    min-height: 240px;
+    padding-bottom: 28px;
+  }
+}

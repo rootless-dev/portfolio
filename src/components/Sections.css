@@ -1,0 +1,263 @@
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Dark by default, as Apple's pro pages: black, section after section. */
+.section {
+  padding: 120px var(--gutter);
+  background: var(--black);
+  color: var(--body-on-dark);
+}
+
+.section--light {
+  background: var(--parchment);
+  color: var(--ink);
+}
+
+.section__inner {
+  max-width: 1024px;
+  margin-inline: auto;
+}
+
+.section__inner--center,
+.section__head--center {
+  text-align: center;
+}
+
+/* About: one statement. */
+.about .headline-section {
+  max-width: 20ch;
+  margin-inline: auto;
+}
+
+.about__body {
+  max-width: 760px;
+  margin: var(--space-lg) auto 0;
+}
+
+/* Numbers: big figures over a fine dot field. */
+.numbers {
+  background-color: var(--black);
+  background-image: radial-gradient(rgb(255 255 255 / 0.11) 1px, transparent 1.4px);
+  background-size: 9px 9px;
+}
+
+.numbers__title {
+  margin-bottom: 72px;
+  text-align: center;
+}
+
+.numbers__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 72px var(--space-xl);
+  text-align: center;
+}
+
+.stat {
+  display: grid;
+  grid-template-rows: auto auto auto;
+  align-content: start;
+  gap: 4px;
+}
+
+.stat__above,
+.stat__below {
+  min-height: 1.43em;
+  font-size: 14px;
+  line-height: 1.43;
+  letter-spacing: -0.224px;
+}
+
+.stat__value {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 4.2vw, 52px);
+  font-weight: 600;
+  line-height: 1.07;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.stat__below {
+  color: var(--body-muted);
+}
+
+/* Experience: sticky head on the left, the roles scroll on the right. */
+.experience__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 64px;
+}
+
+.experience__head {
+  position: sticky;
+  top: 112px;
+  align-self: start;
+}
+
+.experience__name {
+  margin-bottom: var(--space-xs);
+  color: var(--gray);
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: 0.011em;
+}
+
+.job {
+  padding: var(--space-xl) 0;
+  border-top: 1px solid var(--hairline-dark);
+}
+
+.job:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.job__period {
+  color: var(--gray);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.224px;
+  font-variant-numeric: tabular-nums;
+}
+
+.job__role {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.19;
+  letter-spacing: 0.011em;
+}
+
+.job__company {
+  color: var(--body-muted);
+}
+
+.job__summary {
+  margin-top: var(--space-sm);
+}
+
+.job__highlights {
+  display: grid;
+  gap: 4px;
+  margin-top: var(--space-sm);
+  color: var(--gray);
+  font-size: 14px;
+  letter-spacing: -0.224px;
+}
+
+.job__highlights li {
+  position: relative;
+  padding-left: 14px;
+}
+
+.job__highlights li::before {
+  content: '';
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.job__result {
+  margin-top: var(--space-md);
+  font-weight: 600;
+}
+
+/* Skills: raised tiles on black. */
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 16px;
+  margin-top: 56px;
+}
+
+.skill-card {
+  padding: 28px var(--space-lg);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.skill-card__title {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.skill-card__items {
+  display: grid;
+  gap: 2px;
+  margin-top: var(--space-sm);
+  color: var(--gray);
+  font-size: 14px;
+  letter-spacing: -0.224px;
+}
+
+/* Contact: the light close. */
+.contact {
+  padding-block: 140px;
+}
+
+.contact__body {
+  margin: var(--space-md) 0 var(--space-xl);
+  color: var(--ink-muted-48);
+  font-family: var(--font-display);
+  font-size: clamp(19px, 2vw, 24px);
+}
+
+/* Footer */
+.footer {
+  background: var(--parchment);
+  color: var(--ink-muted-80);
+  border-top: 1px solid var(--hairline);
+}
+
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  max-width: 1024px;
+  margin-inline: auto;
+  padding: var(--space-xl) var(--gutter);
+}
+
+.footer__links {
+  display: flex;
+  gap: var(--space-lg);
+}
+
+@media (max-width: 834px) {
+  .section {
+    padding-block: 80px;
+  }
+
+  .numbers__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px var(--space-lg);
+  }
+
+  .experience__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  .experience__head {
+    position: static;
+  }
+}
+
+@media (max-width: 480px) {
+  .numbers__grid {
+    grid-template-columns: 1fr;
+  }
+}
