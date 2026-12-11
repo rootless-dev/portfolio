@@ -35,7 +35,9 @@ export function Numbers() {
         </h2>
         <ul className="numbers__grid">
           {t.numbers.stats.map((stat, i) => (
-            <li className="stat" key={stat.value} data-reveal style={cascade(i)}>
+            // Keyed by position: the list is fixed and its text changes with the
+            // locale, so a text key would remount the row on every toggle.
+            <li className="stat" key={i} data-reveal style={cascade(i)}>
               {/* Both captions always take their line, so figures align across a row. */}
               <span className="stat__above">{stat.above}</span>
               <span className="stat__value">{stat.value}</span>
@@ -62,7 +64,7 @@ export function Experience() {
         </header>
         <ol className="jobs">
           {t.jobs.map((job) => (
-            <li className="job" key={`${job.company}-${job.start}-${job.role}`} data-reveal>
+            <li className="job" key={`${job.company}-${job.start}`} data-reveal>
               <p className="job__period">{formatPeriod(job, t.experience.now)}</p>
               <h3 className="job__role">{job.role}</h3>
               <p className="job__company">{job.company}</p>
