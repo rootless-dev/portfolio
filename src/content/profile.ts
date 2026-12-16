@@ -11,7 +11,7 @@ export const identity = {
   lastName: 'Alves',
   githubUser: 'rootless-dev',
   githubUrl: 'https://github.com/rootless-dev',
-  linkedinUrl: 'https://www.linkedin.com/in/carloseduardo-alves-bb22247b',
+  linkedinUrl: 'https://www.linkedin.com/in/carlos-eduardo-alves-bb22247b',
 } as const
 
 export type Job = {
