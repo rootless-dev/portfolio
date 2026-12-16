@@ -2,22 +2,27 @@
 // reads from every frame. Plain numbers only, so it carries no three.js
 // dependency and the timeline can exist before the 3D bundle loads.
 
+export type Vec3 = [number, number, number]
+
 export type Shot = {
-  pos: [number, number, number]
-  target: [number, number, number]
+  pos: Vec3
+  target: Vec3
   fov: number
 }
 
 export const sceneState = {
   camera: {
-    pos: [0, 0, 0] as [number, number, number],
-    target: [0, 0, 0] as [number, number, number],
+    pos: [0, 0, 0] as Vec3,
+    target: [0, 0, 0] as Vec3,
     fov: 30,
   },
   light: {
-    exposure: 1,
-    /** Display brightness; also drives the light the display casts. */
-    screen: 1,
+    /** Whether the display is awake. The stage plays the stutter it wakes with. */
+    screenOn: false,
+    /** How bright the awake display is: it eases down as it fills the frame. */
+    screenGain: 1,
+    /** The whole picture's brightness: 0 once the camera is through the glass. */
+    fade: 1,
   },
 }
 

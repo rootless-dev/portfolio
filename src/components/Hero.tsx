@@ -2,14 +2,14 @@ import { useEffect, useLayoutEffect, useRef } from 'react'
 import { identity } from '../content/profile'
 import { useLocale } from '../i18n/locale'
 import { gsap, prefersReducedMotion, ScrollTrigger } from '../motion/gsap'
-import { buildHeroTimeline } from '../choreography/timeline'
+import { buildHeroTimeline, writeDolly } from '../choreography/timeline'
 import { sceneState } from '../choreography/state'
 import type { Stage } from '../world/Stage'
 import { LinkedInIcon } from './LinkedInIcon'
 import './Hero.css'
 
 /** Scroll length of the hero, in viewport heights: the camera's one move. */
-const HERO_VH = 180
+const HERO_VH = 360
 
 /** A promise with its resolver, settled once. */
 function deferred() {
@@ -30,6 +30,8 @@ export function Hero() {
   useLayoutEffect(() => {
     const root = rootRef.current
     if (!root || reduced) {
+      // No scroll move under reduced motion: the room holds its opening frame.
+      writeDolly(0)
       entranceDone.resolve()
       return
     }
@@ -61,7 +63,7 @@ export function Hero() {
     }
   }, [reduced, entranceDone])
 
-  // The desk loads once the entrance is over, fades in when ready, and stops
+  // The room loads once the entrance is over, fades in when ready, and stops
   // drawing off screen.
   useEffect(() => {
     const root = rootRef.current
@@ -80,7 +82,8 @@ export function Hero() {
           created.start()
           created.ready.then(
             () => !cancelled && canvas.classList.add('is-ready'),
-            () => {
+            (error: unknown) => {
+              if (import.meta.env.DEV) console.error(error)
               canvas.style.display = 'none'
             },
           )

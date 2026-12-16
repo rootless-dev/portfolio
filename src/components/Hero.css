@@ -26,7 +26,7 @@
   opacity: 1;
 }
 
-/* Black above the headline and under the bar; the city shows between. */
+/* Black above the headline and under the bar; the room shows between. */
 .hero__shade {
   position: absolute;
   inset: 0;

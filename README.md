@@ -1,12 +1,12 @@
 # Portfolio
 
-Personal portfolio of Carlos Eduardo Alves, senior software engineer and tech lead. Bilingual (Portuguese and English), laid out after Apple's pro product pages, with a 3D workspace in the hero.
+Personal portfolio of Carlos Eduardo Alves, senior software engineer and tech lead. Bilingual (Portuguese and English), laid out after Apple's pro product pages. The hero is a real-time 3D scene: a desk in a pool of light in a dark room, and a camera that travels into the laptop's display as the page scrolls.
 
 ## Stack
 
 - React 19, TypeScript and Vite
 - three.js for the hero scene, GSAP and ScrollTrigger for scroll choreography, Lenis for smooth scrolling
-- Blender for the 3D model, built from a Python script
+- Blender for the 3D scene and its baked lighting, built from a Python script
 
 ## Run
 
@@ -23,14 +23,25 @@ bun run lint
 |---|---|
 | `src/content/profile.ts` | All page copy, in Portuguese and English |
 | `src/components/` | Page sections: hero, highlights carousel, about, numbers, experience, skills, contact |
-| `src/world/` | The 3D scene: renderer and lights (`Stage.ts`), model loading (`Desk.ts`), the laptop's live code screen (`codeScreen.ts`) |
+| `src/world/` | The 3D scene: renderer and post-processing (`Stage.ts`), the model, its display and bulb (`Room.ts`), the baked light mix (`lighting.ts`), the lamp's flicker and the display's wake-up (`flicker.ts`), haze and final grade (`haze.ts`, `finish.ts`) |
 | `src/choreography/` | Camera shots and the scroll-driven hero timeline |
-| `blender/build_desk.py` | Builds the workspace model and exports `public/models/desk.glb` |
+| `blender/build_scene.py` | Builds the scene, bakes its lighting and exports `public/models/` |
 | `scripts/` | Screenshot capture and a cold-start load benchmark (Playwright) |
 
-## 3D model
+## 3D scene
 
-The model is generated, not hand-edited. Open Blender, run `blender/build_desk.py` from the Text Editor (or `blender -b -P blender/build_desk.py`), and it rebuilds the scene and exports `public/models/desk.glb` with Draco compression.
+The scene is generated, not hand-edited. From the repository root:
+
+```bash
+blender -b -P blender/build_scene.py
+```
+
+It models the desk, the laptop and the lamp, path traces each of the three lights (the overhead spot, the lamp's bulb, the laptop's display) into its own lightmap, and writes to `public/models/`:
+
+- `desk.glb`: geometry and materials, Draco-compressed, textures as WebP
+- `light-<group>-<light>.webp`: one lightmap per mesh group and light
+
+The page adds the three lightmaps together with a weight each, which is how the lamp flickers and the display wakes up while shadows and bounced light stay path traced. The wood and concrete are scanned CC0 materials from [Poly Haven](https://polyhaven.com), downloaded on first run into `blender/.cache` (not committed) together with the raw bakes. Needs Blender 5 and `cwebp` on the path; the script's docstring lists the switches for skipping the bake or rendering reference frames.
 
 ## Checks
 
