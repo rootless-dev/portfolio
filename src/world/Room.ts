@@ -1,18 +1,13 @@
 import * as THREE from 'three'
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { DRACO_PATH, LIGHT_GROUPS, MODEL_URL, sceneFileUrls } from '../loading/sceneFiles'
 import { lightLevels, loadLightMaps, useBakedLight } from './lighting'
 
 // The hero's room: a desk on a concrete floor, a laptop and a lamp, modelled
 // and lit in Blender (blender/build_scene.py) and loaded from
 // public/models. The baked light is mixed here; the display and the bulb,
 // the two things that glow, are drawn live.
-
-const MODEL_URL = '/models/desk.glb'
-const DRACO_PATH = '/draco/'
-
-/** The mesh groups that carry lightmaps, by object name. */
-const GROUPS = ['floor', 'furniture', 'laptop']
 
 const BULB_TINT = new THREE.Color(1.0, 0.74, 0.46)
 /** Radiance of the display's white and of the bulb at full brightness. */
@@ -142,15 +137,21 @@ export class Room {
   }
 
   private async load(shadows: boolean) {
-    const draco = new DRACOLoader().setDecoderPath(DRACO_PATH)
+    // The files were downloaded while the page started (loading/sceneFiles.ts);
+    // the loaders are pointed at those copies instead of the network.
+    const files = await sceneFileUrls()
+    const manager = new THREE.LoadingManager()
+    manager.setURLModifier((url) => files.get(url) ?? url)
+
+    const draco = new DRACOLoader(manager).setDecoderPath(DRACO_PATH)
     const [gltf, ...lightMaps] = await Promise.all([
-      new GLTFLoader().setDRACOLoader(draco).loadAsync(MODEL_URL),
-      ...GROUPS.map(loadLightMaps),
+      new GLTFLoader(manager).setDRACOLoader(draco).loadAsync(MODEL_URL),
+      ...LIGHT_GROUPS.map((group) => loadLightMaps(group, manager)),
     ])
     draco.dispose()
     const root = gltf.scene
 
-    GROUPS.forEach((name, index) => {
+    LIGHT_GROUPS.forEach((name, index) => {
       const object = root.getObjectByName(name)
       if (!object) throw new Error(`desk.glb has no "${name}"`)
       const maps = lightMaps[index]

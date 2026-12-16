@@ -1,10 +1,10 @@
 import * as THREE from 'three'
+import { lightMapUrl, LIGHTS } from '../loading/sceneFiles'
 
 // The room's light is path traced ahead of time (blender/build_scene.py):
 // one lightmap per light, so each can be dimmed on its own at runtime. This
 // file teaches three's standard material to add the three of them up.
 
-export const LIGHTS = ['key', 'lamp', 'screen'] as const
 export type LightName = (typeof LIGHTS)[number]
 export type LightMaps = Record<LightName, THREE.Texture>
 
@@ -60,11 +60,11 @@ export function useBakedLight(material: THREE.MeshStandardMaterial, lightMaps: L
   material.customProgramCacheKey = () => `baked-light-${cacheKey}`
 }
 
-/** Loads one group's three lightmaps. */
-export async function loadLightMaps(group: string): Promise<LightMaps> {
-  const loader = new THREE.TextureLoader()
+/** Loads one group's three lightmaps, through `manager` (which knows where the files are). */
+export async function loadLightMaps(group: string, manager: THREE.LoadingManager): Promise<LightMaps> {
+  const loader = new THREE.TextureLoader(manager)
   const load = async (light: LightName) => {
-    const texture = await loader.loadAsync(`/models/light-${group}-${light}.webp`)
+    const texture = await loader.loadAsync(lightMapUrl(group, light))
     // Data, laid out the way glTF lays out UVs, read from the second UV set.
     texture.colorSpace = THREE.NoColorSpace
     texture.flipY = false

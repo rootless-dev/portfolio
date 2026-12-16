@@ -117,9 +117,9 @@ export function Highlights() {
                 {visual && (
                   <div className={`card__visual card__visual--${visual.kind}`} aria-hidden="true">
                     {visual.kind === 'screenshot' && (
-                      <img src={visual.src} width={visual.width} height={visual.height} alt="" loading="lazy" decoding="async" />
+                      <img src={visual.src} width={visual.width} height={visual.height} alt="" decoding="async" />
                     )}
-                    {visual.kind === 'icon' && <img src={visual.src} width={256} height={256} alt="" loading="lazy" />}
+                    {visual.kind === 'icon' && <img src={visual.src} width={256} height={256} alt="" decoding="async" />}
                     {visual.kind === 'keys' && (
                       <div className="card__keys">
                         {visual.keys.map((key) => (

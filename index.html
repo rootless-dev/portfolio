@@ -16,10 +16,77 @@
     />
     <meta property="og:type" content="website" />
     <title>Carlos Eduardo Alves, engenheiro de software</title>
-    <!-- Lets CSS hide what the hero entrance will reveal, only when scripts run. -->
-    <script>document.documentElement.classList.add('js')</script>
+    <!-- Lets CSS hide what the hero entrance will reveal, only when scripts
+         run; is-loading holds the page still under the loading screen. -->
+    <script>document.documentElement.classList.add('js', 'is-loading')</script>
+    <!-- The loading screen's styles live here, not in the bundle, so it shows
+         on the first paint. It is driven by src/loading/screen.ts. -->
+    <style>
+      html.is-loading {
+        overflow: hidden;
+      }
+      .loader {
+        display: none;
+      }
+      .js .loader {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        background: #000;
+        transition:
+          opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+          visibility 0s linear 0.7s;
+      }
+      .js .loader.is-done {
+        opacity: 0;
+        visibility: hidden;
+      }
+      .loader__track {
+        width: min(220px, 56vw);
+        height: 2px;
+        border-radius: 1px;
+        background: rgb(255 255 255 / 0.18);
+        overflow: hidden;
+      }
+      .loader__fill {
+        height: 100%;
+        background: #f5f5f7;
+        transform: scaleX(0);
+        transform-origin: left;
+      }
+      .loader__value {
+        margin: 0;
+        color: #86868b;
+        font: 500 12px/1 -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.02em;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .js .loader {
+          transition-duration: 0.2s, 0s;
+          transition-delay: 0s, 0.2s;
+        }
+      }
+    </style>
   </head>
   <body>
+    <div
+      class="loader"
+      id="loader"
+      role="progressbar"
+      aria-label="Carregando"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+    >
+      <div class="loader__track"><div class="loader__fill"></div></div>
+      <p class="loader__value">0%</p>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

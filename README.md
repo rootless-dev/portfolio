@@ -25,6 +25,7 @@ bun run lint
 | `src/components/` | Page sections: hero, highlights carousel, about, numbers, experience, skills, contact |
 | `src/world/` | The 3D scene: renderer and post-processing (`Stage.ts`), the model, its display and bulb (`Room.ts`), the baked light mix (`lighting.ts`), the lamp's flicker and the display's wake-up (`flicker.ts`), haze and final grade (`haze.ts`, `finish.ts`) |
 | `src/choreography/` | Camera shots and the scroll-driven hero timeline |
+| `src/loading/` | The loading screen and what it measures: downloads counted byte by byte, the scene's shader compile, images, fonts. Its markup and styles are inline in `index.html` so it shows on the first paint |
 | `blender/build_scene.py` | Builds the scene, bakes its lighting and exports `public/models/` |
 | `scripts/` | Screenshot capture and a cold-start load benchmark (Playwright) |
 
